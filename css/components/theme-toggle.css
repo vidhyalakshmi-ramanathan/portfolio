@@ -1,0 +1,49 @@
+.theme-toggle {
+    position: absolute;
+    top: 28px;
+    right: 35px;
+    height: 44px;
+    width: 44px;
+    background: var(--surface);
+    color: var(--text);
+    border-radius: 50%;
+    cursor: pointer;
+    display: grid;
+    place-items: center;
+    transition: transform 0.2s ease, background 0.3s ease, border-color 0.3s ease;
+    z-index: 5;
+}
+.theme-toggle:hover {
+    border-color: var(--coral);
+}
+.theme-toggle:active {
+    transform: scale(0.92);
+}
+.sun-and-moon > :is(.moon, .sun, .sun-beams) {
+    transform-origin: center;
+}
+.sun-and-moon > .sun {
+    transition: transform 0.5s cubic-bezier(0.5, 1.25, 0.75, 1.25);
+}
+.sun-and-moon > .sun-beams {
+    transition: transform 0.5s cubic-bezier(0.5, 1.5, 0.75, 1.25), opacity 0.5s ease;
+}
+.sun-and-moon .moon > circle {
+    transition: transform 0.25s ease-out;
+}
+[data-theme="dark"] .sun-and-moon > .sun {
+    transform: scale(1.75);
+}
+[data-theme="dark"] .sun-and-moon > .sun-beams {
+    opacity: 0;
+    transform: rotateZ(-25deg);
+}
+[data-theme="dark"] .sun-and-moon .moon > circle {
+    transform: translateX(-7px);
+}
+@media (max-width: 600px) {
+    .theme-toggle {
+        top: 20px;
+        right: 20px;
+    }
+}

@@ -1,0 +1,101 @@
+:root {
+    color-scheme: light;
+    --bg: #F8F3E8;
+    --surface: #FFFDF7;
+    --surface-soft: #F1EBDD;
+    --text: #344536;
+    --textBlack: #F5EDF3;
+    --muted: #756B5C;
+    --coral: #C87555;
+    --coral-dark: #A9573D;
+    --sage: #718568;
+    --sage-dark: #586A50;
+    --sage-soft: #DCE3D4;
+    --butter: #f4b13b;
+    --border: #E6DCC9;
+    --shadow: rgba(73, 61, 43, 0.10);
+    --button-text: #FFFDF7;
+    --btn-ink: #2C3A2E;
+    --btn-ink-text: #FFFDF7;
+    --ink: #133215;
+    --green: #abc270;
+    --tomato: #a94734;
+    --line: rgba(19, 50, 21, 0.15);
+    
+    --badge-1-bg: #133215;
+    --badge-1-fg: #FFFDF7;
+    --badge-1-accent: #F2D08E;
+    --badge-2-bg: #a94734;
+    --badge-2-fg: #FFFDF7;
+    --badge-2-accent: #FFE4B5;
+    --badge-3-bg: #D9AD59;
+    --badge-3-fg: #1E281F;
+    --badge-3-accent: #8B3423;
+    
+    --project-1-bg: #f4b13b;
+    --project-1-bg: var(--tomato);
+    --project-1-bg: #5a4636;
+    --font-heading: "Montserrat", sans-serif;
+    --font-body: "Montserrat", sans-serif;
+    --font-note: "Caveat", cursive;
+    --transition: 0.35s ease;
+}
+[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #0b0f14;
+    --surface: #141922;
+    --surface-soft: #1c2333;
+    --text: #E6e8EB;
+    --textBlack: #0b0f14;
+    --muted: #9CA3AF;
+    --coral: #E5E7EB;
+    --coral-dark: #FFFFFF;
+    --sage: #9CA3AF;
+    --sage-dark: #D1D5DB;
+    --sage-soft: #1F2633;
+    --butter: #D1D5DB;
+    --border: #262E3D;
+    --shadow: rgba(0, 0, 0, 0.45);
+    --button-text: #0b0f14;
+    --btn-ink: #F3F4F6;
+    --btn-ink-text: #0b0f14;
+    --ink: #FFFFFF;
+    --green: #D1D5DB;
+    --tomato: #E5E7EB;
+    --line: rgba(255, 255, 255, 0.12);
+
+    --badge-1-bg: #E5E7EB;
+    --badge-1-fg: #1E2532;
+    --badge-1-accent: #1E2532;
+    --badge-2-bg: #E5E7EB;
+    --badge-2-fg: #2A3241;
+    --badge-2-accent: #2A3241;
+    --badge-3-bg: #E5E7EB;
+    --badge-3-fg: #0b0f14;
+    --badge-3-accent: #374151;
+
+    --project-1-bg: #242B38;
+    --project-2-bg: #1C2333;
+    --project-3-bg: #2E3748;
+}
+::view-transition-old(root),
+::view-transition-new(root) {
+    animation: none;
+    mix-blend-mode: normal;
+}
+::view-transition-old(root) {
+    z-index: 1;
+}
+::view-transition-new(root) {
+    z-index: 9999;
+}
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        scroll-behavior: auto !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: 0.01ms !important;
+    }
+}

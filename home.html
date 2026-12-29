@@ -1,0 +1,551 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#F8F3E8">
+    <meta name="description" content="Vidhyalakshmi is a software engineer and full-stack developer focused on backend engineering and Go.">
+    
+    <title>Vidhyalakshmi — Software Engineer</title>
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://googleapis.com" />
+    <link rel="preconnect" href="https://gstatic.com" crossorigin />
+    <link href="https://googleapis.com" rel="stylesheet" />
+
+    <!-- CSS -->
+    <link rel="stylesheet" href="css/theme.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/components/theme-toggle.css">        
+    <link rel="stylesheet" href="css/components/navbar.css" />
+    <link rel="stylesheet" href="css/sections/home.css" />
+    <link rel="stylesheet" href="css/sections/experience.css" />
+</head>
+<body>
+    <header class="sticky-navbar" id="stickyNavbar" aria-hidden="true">
+        <div class="sticky-inner">
+            <div class="mobile-radial" id="stickyRadial">
+                <button type="button" class="radial-trigger" aria-label="Open navigation menu" aria-expanded="false">
+                    <svg class="icon-home" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                    <svg class="icon-close" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                </button>
+                <nav class="radial-fan" aria-label="Mobile Navigation">
+                    <a href="#home" class="fan-item is-current" data-section="home" data-label="Home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></a>
+                    <a href="#experience" class="fan-item" data-section="experience" data-label="Experience"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></a>
+                    <a href="#projects" class="fan-item" data-section="projects" data-label="Projects"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></a>
+                    <a href="#skills" class="fan-item" data-section="skills" data-label="Skills"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></a>
+                    <a href="#about" class="fan-item" data-section="about" data-label="About"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg></a>
+                    <a href="#contact" class="fan-item" data-section="contact" data-label="Contact"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></a>
+                </nav>
+            </div>
+
+            <nav class="nav-links" aria-label="Sticky Primary">
+                <a href="#home" class="nav-link is-active" data-section="home">Home</a>
+                <a href="#experience" class="nav-link" data-section="experience">Experience</a>
+                <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+                <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+                <a href="#about" class="nav-link" data-section="about">About</a>
+                <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+            </nav>
+
+            <button class="theme-toggle nav-theme-toggle" id="stickyThemeToggle" type="button" aria-label="Toggle color theme" title="Switch theme">
+                <svg class="sun-and-moon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24">
+                    <mask class="moon" id="moon-mask-sticky">
+                        <rect x="0" y="0" width="100%" height="100%" fill="white" />
+                        <circle cx="24" cy="10" r="6" fill="black" />
+                    </mask>
+                    <circle class="sun" cx="12" cy="12" r="6" mask="url(#moon-mask-sticky)" fill="currentColor" />
+                    <g class="sun-beams" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                        <line x1="12" y1="1" x2="12" y2="3" />
+                        <line x1="12" y1="21" x2="12" y2="23" />
+                        <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                        <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                        <line x1="1" y1="12" x2="3" y2="12" />
+                        <line x1="21" y1="12" x2="23" y2="12" />
+                        <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                        <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                    </g>
+                </svg>
+            </button>
+        </div>
+    </header>
+
+    <main>
+        <div class="hero-wrapper" id="home">
+            <div class="hero-top-cutouts">
+                <div class="cutout-left">
+                    <div class="mobile-radial" id="heroRadial">
+                        <button type="button" class="radial-trigger" aria-label="Open navigation menu" aria-expanded="false">
+                            <svg class="icon-home" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+                            <svg class="icon-close" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></svg>
+                        </button>
+                        <nav class="radial-fan" aria-label="Hero Mobile Navigation">
+                            <a href="#home" class="fan-item is-current" data-section="home" data-label="Home"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg></a>
+                            <a href="#experience" class="fan-item" data-section="experience" data-label="Experience"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="7" width="20" height="14" rx="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg></a>
+                            <a href="#projects" class="fan-item" data-section="projects" data-label="Projects"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg></a>
+                            <a href="#skills" class="fan-item" data-section="skills" data-label="Skills"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg></a>
+                            <a href="#about" class="fan-item" data-section="about" data-label="About"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="4"/><path d="M20 21a8 8 0 0 0-16 0"/></svg></a>
+                            <a href="#contact" class="fan-item" data-section="contact" data-label="Contact"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></a>
+                        </nav>
+                    </div>
+                </div>
+
+                <div class="cutout-right">
+                    <nav class="nav-links" aria-label="Primary">
+                        <a href="#home" class="nav-link is-active" data-section="home">Home</a>
+                        <a href="#experience" class="nav-link" data-section="experience">Experience</a>
+                        <a href="#projects" class="nav-link" data-section="projects">Projects</a>
+                        <a href="#skills" class="nav-link" data-section="skills">Skills</a>
+                        <a href="#about" class="nav-link" data-section="about">About</a>
+                        <a href="#contact" class="nav-link" data-section="contact">Contact</a>
+                    </nav>
+
+                    <button class="theme-toggle nav-theme-toggle" id="themeToggle" type="button" aria-label="Toggle color theme" title="Switch theme">
+                        <svg class="sun-and-moon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24">
+                            <mask class="moon" id="moon-mask">
+                                <rect x="0" y="0" width="100%" height="100%" fill="white" />
+                                <circle cx="24" cy="10" r="6" fill="black" />
+                            </mask>
+                            <circle class="sun" cx="12" cy="12" r="6" mask="url(#moon-mask)" fill="currentColor" />
+                            <g class="sun-beams" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+                                <line x1="12" y1="1" x2="12" y2="3" />
+                                <line x1="12" y1="21" x2="12" y2="23" />
+                                <line x1="4.22" y1="4.22" x2="5.64" y2="5.64" />
+                                <line x1="18.36" y1="18.36" x2="19.78" y2="19.78" />
+                                <line x1="1" y1="12" x2="3" y2="12" />
+                                <line x1="21" y1="12" x2="23" y2="12" />
+                                <line x1="4.22" y1="19.78" x2="5.64" y2="18.36" />
+                                <line x1="18.36" y1="5.64" x2="19.78" y2="4.22" />
+                            </g>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <section class="hero hero-shaped" id="hero">
+                <canvas id="particle-canvas"></canvas>
+
+                <div class="container hero-grid">
+                    <div class="hero-text">
+                        <div class="title-with-doodle">
+                            <h1 class="hero-title kinetic-title" id="heroTitle" data-physics="magnetic" data-text="Vidhyalakshmi">Vidhyalakshmi</h1>
+                            <svg class="title-doodle doodle-headphones" width="40" height="40" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                                <path d="M6 18V15C6 9.477 10.477 5 16 5C21.523 5 26 9.477 26 15V18" stroke="var(--text)" stroke-width="2" stroke-linecap="round"/>
+                                    <rect x="4" y="16" width="5" height="9" rx="2.5" fill="var(--coral)" stroke="var(--text)" stroke-width="1.7"/>
+                                    <rect x="23" y="16" width="5" height="9" rx="2.5" fill="var(--sage)" stroke="var(--text)" stroke-width="1.7"/>
+                                <path class="sound-wave" d="M13 13.5C14.8 12 17.2 12 19 13.5" stroke="var(--butter)" stroke-width="1.8" stroke-linecap="round"/>
+                            </svg>
+                            
+                        </div>
+
+
+                        <div class="typewriter-line" aria-live="polite">
+                        <span id="typewriterText"></span><span class="type-cursor" aria-hidden="true">|</span>
+                        </div>
+                        <div class="hero-actions">
+                        <a href="#contact" class="btn-chat">
+                            <span class="chat-label">say hello</span>
+                            <svg class="wave-hand" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                            <path d="M18 11V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2"/>
+                            <path d="M14 10V4a2 2 0 0 0-2-2a2 2 0 0 0-2 2v2"/>
+                            <path d="M10 10.5V6a2 2 0 0 0-2-2a2 2 0 0 0-2 2v8"/>
+                            <path d="M18 8a2 2 0 1 1 4 0v6a8 8 0 0 1-8 8h-2c-2.8 0-4.5-.86-5.99-2.34l-3.6-3.6a2 2 0 0 1 2.83-2.82L7 15"/>
+                            </svg>
+                        </a>
+                        </div>
+                    </div>
+
+                    <aside class="studio-card" aria-label="Interactive Go code profile">
+                        <div class="studio-header">
+                            <div class="studio-dots">
+                                <span></span><span></span><span></span>
+                            </div>
+                            <div class="code-tabs" role="tablist" aria-label="Profile code files">
+                                <button type="button" class="code-tab is-active" role="tab" aria-selected="true" data-tab="who">who.go</button>
+                                <button type="button" class="code-tab" role="tab" aria-selected="false" data-tab="now">now.go</button>
+                                <button type="button" class="code-tab" role="tab" aria-selected="false" data-tab="offclock">offclock.go</button>
+                            </div>
+                            <span class="studio-badge" id="statusBadge">ready</span>
+                        </div>
+
+                        <div class="studio-body">
+                            <pre class="go-code" id="goCodeDisplay" aria-live="polite"></pre>
+
+                            <div class="code-output" id="codeOutput">
+                                <span class="prompt">&gt;</span> <span id="outputText">Hey, I'm Vidhya. Software engineer, aspiring backend dev, and a work in progress.</span>
+                            </div>
+
+                            <div class="studio-footer">
+                                <div class="studio-stats">
+                                    <span class="stat-label">package</span>
+                                    <strong class="stat-val">vidhyalakshmi/me</strong>
+                                </div>
+                                    <button type="button" class="dispatch-btn" id="runCodeBtn">
+                                    <span>▶ go run</span>
+                                </button>
+                            </div>
+                        </div>
+                    </aside>
+                </div>
+            </section>
+        </div>
+
+        <section class="section exp-section" id="experience">
+  <div class="container">
+    <div class="section-head reveal-text">
+      <div class="title-with-doodle">
+        <h2 class="kinetic-title" data-physics="bounce" data-text="Experience">Experience</h2>
+        <svg class="title-doodle doodle-mug" width="32" height="32" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+          <path class="steam s1" d="M11 8C11 6.5 12.5 6 12.5 4.5" stroke="var(--coral)" stroke-width="1.7" stroke-linecap="round"/>
+          <path class="steam s2" d="M16 8C16 6.5 17.5 6 17.5 4.5" stroke="var(--sage)" stroke-width="1.7" stroke-linecap="round"/>
+          <rect x="7" y="11" width="14" height="14" rx="3" fill="var(--butter)" stroke="var(--text)" stroke-width="1.8"/>
+          <path d="M21 14H23.5C24.88 14 26 15.12 26 16.5V18.5C26 19.88 24.88 21 23.5 21H21" stroke="var(--text)" stroke-width="1.8" stroke-linecap="round"/>
+        </svg>
+      </div>
+      <p>Where I spent the last year writing code for a real product.</p>
+    </div>
+
+            <div class="exp-stage">
+      <!-- Left: Timeline Company Tree -->
+      <div class="exp-timeline" role="tablist" aria-label="Work experience timeline">
+        
+        <!-- Company Node 0 (Closed or open cleanly without flipping ID card) -->
+        <div class="timeline-company is-open" data-company-node="0">
+          <button type="button" class="company-node-btn is-active" role="tab" aria-expanded="true" data-company="0">
+            <span class="timeline-dot" aria-hidden="true"></span>
+            <span class="company-node-text">
+              <strong class="company-node-name">B2B Payments Platform</strong>
+              <span class="company-node-period">Sep 2025 — Dec 2026</span>
+            </span>
+            <span class="company-chevron" aria-hidden="true">▾</span>
+          </button>
+
+          <div class="company-branch-drawer">
+            <div class="company-branch-inner">
+              <div class="exp-pill-group" data-company-panel="0">
+                <button type="button" class="exp-pill is-active" data-item="0">
+                  <div class="exp-pill-head">
+                    <span class="exp-pill-icon" aria-hidden="true">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="16 18 22 12 16 6"/><polyline points="8 6 2 12 8 18"/></svg>
+                    </span>
+                    <span class="exp-pill-title">Payment APIs</span>
+                  </div>
+                  <div class="exp-pill-drawer">
+                    <div class="exp-pill-drawer-inner">
+                      <span class="exp-pill-sub">Software Engineer · Go &amp; TS</span>
+                      <p class="exp-pill-desc">Payment flows, gateway integrations &amp; verification endpoints across 10+ microservices.</p>
+                    </div>
+                  </div>
+                </button>
+
+                <button type="button" class="exp-pill" data-item="1">
+                  <div class="exp-pill-head">
+                    <span class="exp-pill-icon" aria-hidden="true">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+                    </span>
+                    <span class="exp-pill-title">Full-Stack Flows</span>
+                  </div>
+                  <div class="exp-pill-drawer">
+                    <div class="exp-pill-drawer-inner">
+                      <span class="exp-pill-sub">3 Features · 20+ Tasks</span>
+                      <p class="exp-pill-desc">End-to-end delivery across SQL migrations, dynamic UI forms &amp; feature flags.</p>
+                    </div>
+                  </div>
+                </button>
+
+                <button type="button" class="exp-pill" data-item="2">
+                  <div class="exp-pill-head">
+                    <span class="exp-pill-icon" aria-hidden="true">
+                      <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                    </span>
+                    <span class="exp-pill-title">Testing &amp; Infra</span>
+                  </div>
+                  <div class="exp-pill-drawer">
+                    <div class="exp-pill-drawer-inner">
+                      <span class="exp-pill-sub">Mocks · Docs · Distributed</span>
+                      <p class="exp-pill-desc">Unit tests with Mockery, Swaggo API docs &amp; gRPC/Kafka fundamentals.</p>
+                    </div>
+                  </div>
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+
+      <!-- Right: 3D Flippable Hanging ID Badge -->
+      <div class="exp-hanger-zone">
+        <div class="hanger-rail" aria-hidden="true"></div>
+
+        <div class="id-pendulum" id="idPendulum">
+          <div class="id-rig" aria-hidden="true">
+            <span class="id-ring"></span>
+            <span class="id-string"></span>
+            <span class="id-clasp"></span>
+          </div>
+
+          <div class="id-flipper" id="idFlipper" role="button" tabindex="0" aria-label="Flip ID card to view details">
+            <!-- FRONT FACE -->
+            <div class="id-face id-face--front">
+              <div class="id-slot" aria-hidden="true"></div>
+
+              <div class="id-front-meta">
+                <span>DEV PASS · GO / TS</span>
+                <span id="idFrontNum">#01</span>
+              </div>
+
+              <div class="id-avatar-frame">
+                <img
+                  src="assets/images/vidhya-cutout.png"
+                  alt="Vidhyalakshmi portrait"
+                  class="id-avatar-img"
+                />
+              </div>
+
+              <div class="id-front-info">
+                <h3 class="id-front-name">Vidhyalakshmi</h3>
+                <p class="id-front-role" id="idFrontTopic">Worked on payment and verification endpoints</p>
+              </div>
+
+              <div class="id-front-foot">
+                <span>CLICK TO FLIP</span>
+                <span class="id-flip-icon" aria-hidden="true">↻</span>
+              </div>
+            </div>
+
+            <!-- BACK FACE -->
+            <article class="id-face id-face--back badge-theme-1" id="idCard" aria-live="polite">
+              <div class="id-slot" aria-hidden="true"></div>
+
+              <header class="id-card-header">
+                <div class="id-header-top">
+                  <h3 class="id-role-heading">
+                    <span id="idRole">Software Engineer</span>
+                    <span class="id-at">@ <span id="idCompany">B2B Payments</span></span>
+                  </h3>
+                  <span class="id-num" id="idNum">#01</span>
+                </div>
+                <p class="id-period" id="idPeriod">Sep 2025 — Dec 2026 · 1 yr 4 mos</p>
+              </header>
+
+              <div class="id-inner-panel" id="idInnerPanel">
+                <div class="id-content-swap" id="idContentSwap">
+                  <h4 id="idTitle">Worked on payment and verification endpoints</h4>
+                  <p id="idDesc">Wrote backend code in Go and frontend modules in TypeScript across a Procure-to-Pay system with 10+ microservices. Handled payment flows, gateway integrations, and verification endpoints.</p>
+
+                  <div class="id-tags" id="idTags">
+                    <span>Go</span>
+                    <span>TypeScript</span>
+                    <span>Microservices</span>
+                    <span>Bitbucket</span>
+                  </div>
+                </div>
+              </div>
+
+              <footer class="id-card-foot">
+                <span class="id-pass-code" id="idPassCode">PASS // CORE-PAYMENTS</span>
+                <span class="id-flip-back-hint">↺ FLIP FRONT</span>
+              </footer>
+            </article>
+          </div>
+        </div>
+      </div>
+    </div>
+
+
+  </div>
+</section>
+
+
+
+
+
+
+        <section class="section" id="projects">
+        <div class="container">
+            <div class="section-head">
+                <div class="title-with-doodle">
+                    <h2 class="kinetic-title" data-physics="bounce" data-text="Selected Work">Selected Work</h2>
+                    <svg class="title-doodle doodle-sparkle" width="28" height="28" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+                    <path class="spark-main" d="M13 3L15.2 10.8L23 13L15.2 15.2L13 23L10.8 15.2L3 13L10.8 10.8L13 3Z" fill="var(--butter)" stroke="var(--text)" stroke-width="1.6" stroke-linejoin="round"/>
+                    <path class="spark-sub" d="M25 18L26.1 21.9L30 23L26.1 24.1L25 28L23.9 24.1L20 23L23.9 21.9L25 18Z" fill="var(--coral)" stroke="var(--text)" stroke-width="1.4" stroke-linejoin="round"/>
+                    </svg>
+                </div>
+                <p>Engineering builds and visual design studies.</p>
+            </div>
+
+
+            <div class="projects-grid">
+            <article class="project-card">
+                <div class="project-preview preview-1">
+                <span class="preview-tag">Web App</span>
+                </div>
+                <div class="project-body">
+                <h3>CanvasFlow Studio</h3>
+                <p>A browser-based node diagramming and wireframe tool with real-time state history and custom SVG export.</p>
+                <div class="tag-list">
+                    <span>TypeScript</span>
+                    <span>HTML5 Canvas</span>
+                    <span>CSS Grid</span>
+                </div>
+                <div class="project-links">
+                    <a href="#" class="text-link">Live Demo</a>
+                    <a href="#" class="text-link">Source Code</a>
+                </div>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <div class="project-preview preview-2">
+                <span class="preview-tag">Design System</span>
+                </div>
+                <div class="project-body">
+                <h3>Kalam UI Kit</h3>
+                <p>Accessible component library and token architecture supporting light and dark themes with zero runtime overhead.</p>
+                <div class="tag-list">
+                    <span>React</span>
+                    <span>Design Tokens</span>
+                    <span>Figma</span>
+                </div>
+                <div class="project-links">
+                    <a href="#" class="text-link">Documentation</a>
+                    <a href="#" class="text-link">GitHub</a>
+                </div>
+                </div>
+            </article>
+
+            <article class="project-card">
+                <div class="project-preview preview-3">
+                <span class="preview-tag">Full-Stack</span>
+                </div>
+                <div class="project-body">
+                <h3>PulseTrack API &amp; Dashboard</h3>
+                <p>Lightweight service health monitor with automated alerting, latency charts, and clean incident timelines.</p>
+                <div class="tag-list">
+                    <span>Node.js</span>
+                    <span>PostgreSQL</span>
+                    <span>REST API</span>
+                </div>
+                <div class="project-links">
+                    <a href="#" class="text-link">Live Demo</a>
+                    <a href="#" class="text-link">Source Code</a>
+                </div>
+                </div>
+            </article>
+            </div>
+        </div>
+        </section>
+
+        <section class="section section-alt" id="about">
+        <div class="container about-grid">
+            <div class="title-with-doodle">
+                <h2 class="kinetic-title" data-physics="jelly" data-text="About">About</h2>
+                <svg class="title-doodle doodle-brush" width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                    <!-- Brush Handle -->
+                    <path d="M27.5 4.5C29.2 2.8 31.8 2.8 33.2 4.2C34.6 5.6 34.6 8.2 32.9 9.9L19.5 23.3L14.1 17.9L27.5 4.5Z" fill="var(--surface)" stroke="var(--text)" stroke-width="1.8" stroke-linejoin="round"/>
+                    <!-- Metal Ferrule -->
+                    <path d="M14.1 17.9L19.5 23.3L16.8 26L11.4 20.6L14.1 17.9Z" fill="var(--butter)" stroke="var(--text)" stroke-width="1.8" stroke-linejoin="round"/>
+                    <!-- Bristles Base -->
+                    <path d="M11.4 20.6L16.8 26C14.2 29.8 9.2 31.8 4.5 32C4.7 27.3 6.7 22.3 11.4 20.6Z" fill="var(--surface-soft)" stroke="var(--text)" stroke-width="1.8" stroke-linejoin="round"/>
+                    <!-- Half-Dipped Coral Paint Tip -->
+                    <path d="M9.8 27.2C7.8 29.6 5.8 31.2 4.5 32C4.7 29.5 5.6 26.8 7.3 24.7C8.2 25.5 9 26.3 9.8 27.2Z" fill="var(--coral)"/>
+            </svg>
+            </div>
+
+            <div class="about-content">
+            <p>
+                I am a software engineer with a strong background in visual art and interface design. Whether I am structuring backend APIs or refining micro-interactions on the frontend, I care about clarity, performance, and craft.
+            </p>
+            <p>
+                Outside of engineering, I spend time sketching, exploring color theory, and studying how everyday objects balance function with warmth.
+            </p>
+            </div>
+        </div>
+        </section>
+
+        <section class="section" id="skills">
+        <div class="container">
+            <div class="section-head">
+            <div class="title-with-doodle">
+                <h2 class="kinetic-title" data-physics="scale" data-text="Skills & Toolkit">Skills &amp; Toolkit</h2>
+                <svg class="title-doodle doodle-hang" width="28" height="32" viewBox="0 0 28 34" fill="none" aria-hidden="true">
+                <!-- Hanging Cord & Hook -->
+                <circle cx="14" cy="4" r="2.2" stroke="var(--text)" stroke-width="1.6"/>
+                <line x1="14" y1="6.2" x2="14" y2="12" stroke="var(--text)" stroke-width="1.6" stroke-linecap="round"/>
+                <!-- Dangling Code Charm Tag -->
+                <rect x="5" y="12" width="18" height="18" rx="5" fill="var(--sage-soft)" stroke="var(--text)" stroke-width="1.7"/>
+                <path d="M11.5 18L8.8 21L11.5 24M16.5 18L19.2 21L16.5 24" stroke="var(--coral-dark)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+            </div>
+            <p>Technologies and creative tools I work with.</p>
+            </div>
+
+
+            <div class="skills-grid">
+            <div class="skill-group">
+                <h3>Engineering</h3>
+                <ul>
+                <li>JavaScript (ES6+) &amp; TypeScript</li>
+                <li>React, Next.js &amp; Node.js</li>
+                <li>HTML5, CSS3 &amp; Canvas API</li>
+                <li>SQL, PostgreSQL &amp; REST APIs</li>
+                </ul>
+            </div>
+
+            <div class="skill-group">
+                <h3>Design &amp; Art</h3>
+                <ul>
+                <li>UI/UX &amp; Responsive Systems</li>
+                <li>Figma &amp; Interactive Prototyping</li>
+                <li>Digital Illustration &amp; Typography</li>
+                <li>Motion &amp; Micro-interactions</li>
+                </ul>
+            </div>
+
+            <div class="skill-group">
+                <h3>Workflow</h3>
+                <ul>
+                <li>Git &amp; GitHub Actions</li>
+                <li>Web Accessibility (WCAG)</li>
+                <li>Performance Optimization</li>
+                <li>Technical Documentation</li>
+                </ul>
+            </div>
+            </div>
+        </div>
+        </section>
+
+        <section class="section section-alt" id="contact">
+        <div class="container contact-box">
+                  <div class="container contact-box">
+        <div class="title-with-doodle title-with-doodle--center">
+          <h2 class="kinetic-title" data-physics="tilt" data-text="Contact">Contact</h2>
+          <svg class="title-doodle doodle-plane" width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+            <path d="M28 5L4 15.5L13.5 18.8L24.5 9L16 20.2L22.5 26.5L28 5Z" fill="var(--sage-soft)" stroke="var(--text)" stroke-width="1.7" stroke-linejoin="round"/>
+            <path d="M13.5 18.8V26L17.5 21.8" fill="var(--coral)" stroke="var(--text)" stroke-width="1.7" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <p>Have a project, role, or idea to discuss? Reach out directly.</p>
+                <div class="contact-actions">
+            <a href="mailto:hello@vidhyalakshmi.dev" class="btn-primary">hello@vidhyalakshmi.dev</a>
+            <a href="#" class="btn-secondary">GitHub</a>
+            <a href="#" class="btn-secondary">LinkedIn</a>
+            </div>
+        </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container footer-inner">
+            <span>&copy; 2026 Vidhyalakshmi.</span>
+            <span class="footer-credit">UI icons by Lucide</span>
+        </div>
+    </footer>
+
+    <script src="js/intro/theme.js"></script>
+    <script src="js/particles.js"></script>
+    <script src="js/hero.js"></script>
+    <script src="js/experience.js"></script>
+</body>
+</html>

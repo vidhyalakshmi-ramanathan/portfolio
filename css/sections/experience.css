@@ -1,0 +1,695 @@
+/* =========================================================
+   EXPERIENCE SECTION (Timeline Company Tree + 3D ID Card)
+   ========================================================= */
+.exp-section {
+  position: relative;
+  z-index: 2;
+  background: var(--bg);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Reserved min-height prevents expanding drawers/cards from pushing sections below */
+.exp-stage {
+  max-width: 920px;
+  min-height: 450px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 330px 1fr;
+  gap: 2.75rem;
+  align-items: start;
+}
+
+/* ---------------- Left Timeline Company Tree ---------------- */
+.exp-timeline {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  padding-left: 1.15rem;
+}
+
+.exp-timeline::before {
+  content: "";
+  position: absolute;
+  left: 5px;
+  top: 14px;
+  bottom: 14px;
+  width: 2px;
+  background: var(--line);
+  border-radius: 2px;
+}
+
+.timeline-company {
+  position: relative;
+}
+
+.company-node-btn {
+  position: relative;
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: none;
+  padding: 0.45rem 0.65rem;
+  border-radius: 12px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.65rem;
+  cursor: pointer;
+  color: var(--muted);
+  transition: background-color 0.25s ease, color 0.25s ease;
+}
+
+.company-node-btn:hover {
+  background: var(--surface-soft);
+  color: var(--ink);
+}
+
+.timeline-dot {
+  position: absolute;
+  left: -1.15rem;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--bg);
+  border: 2.5px solid var(--muted);
+  transition:
+    background-color 0.3s ease,
+    border-color 0.3s ease,
+    transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.company-node-btn.is-active .timeline-dot {
+  background: var(--tomato);
+  border-color: var(--tomato);
+  transform: translateY(-50%) scale(1.2);
+}
+
+.company-node-text {
+  display: flex;
+  flex-direction: column;
+  gap: 0.1rem;
+}
+
+.company-node-name {
+  font-family: var(--font-heading);
+  font-size: 0.96rem;
+  font-weight: 800;
+  color: var(--text);
+  transition: color 0.25s ease;
+}
+
+.company-node-btn.is-active .company-node-name {
+  color: var(--tomato);
+}
+
+.company-node-period {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  color: var(--muted);
+}
+
+.company-chevron {
+  font-size: 0.85rem;
+  color: var(--muted);
+  transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.timeline-company.is-open .company-chevron {
+  transform: rotate(180deg);
+}
+
+/* Smooth Drawer hiding/revealing pills tucked beneath each company */
+.company-branch-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.42s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.3s ease;
+}
+
+.company-branch-inner {
+  overflow: hidden;
+}
+
+.timeline-company.is-open .company-branch-drawer {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.exp-pill-group {
+  display: flex;
+  flex-direction: column;
+  gap: 0.6rem;
+  padding: 0.65rem 0 0.35rem 0.25rem;
+}
+
+/* ---------------- Milestone Expanding Pills ---------------- */
+.exp-pill {
+  width: 100%;
+  text-align: left;
+  background: transparent;
+  border: 1px solid var(--line);
+  border-radius: 20px;
+  padding: 0.75rem 1.05rem;
+  cursor: pointer;
+  color: var(--text);
+  font-family: inherit;
+  transition:
+    background-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    border-color 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    padding 0.38s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.25s ease,
+    box-shadow 0.35s ease;
+}
+
+.exp-pill:not(.is-active):hover {
+  background: var(--surface-soft);
+  border-color: var(--tomato);
+  transform: translateX(4px);
+}
+
+.exp-pill-head {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.exp-pill-icon {
+  width: 26px;
+  height: 26px;
+  border-radius: 8px;
+  background: var(--surface-soft);
+  border: 1px solid var(--line);
+  color: var(--ink);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex-shrink: 0;
+  transition:
+    width 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    height 0.35s cubic-bezier(0.22, 1, 0.36, 1),
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+.exp-pill-title {
+  font-family: var(--font-heading);
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: var(--text);
+}
+
+.exp-pill-drawer {
+  display: grid;
+  grid-template-rows: 0fr;
+  opacity: 0;
+  transition:
+    grid-template-rows 0.4s cubic-bezier(0.22, 1, 0.36, 1),
+    opacity 0.28s ease;
+}
+
+.exp-pill-drawer-inner {
+  overflow: hidden;
+}
+
+.exp-pill.is-active {
+  background: var(--surface);
+  border-color: var(--border);
+  padding: 1.05rem 1.15rem 1.15rem;
+  box-shadow: 0 10px 24px var(--shadow);
+}
+
+.exp-pill.is-active .exp-pill-icon {
+  width: 32px;
+  height: 32px;
+  border-radius: 10px;
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--surface);
+}
+
+.exp-pill.is-active .exp-pill-title {
+  font-size: 1.02rem;
+  font-weight: 800;
+}
+
+.exp-pill.is-active .exp-pill-drawer {
+  grid-template-rows: 1fr;
+  opacity: 1;
+}
+
+.exp-pill-sub {
+  display: block;
+  padding-top: 0.65rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.71rem;
+  font-weight: 700;
+  color: var(--tomato);
+  margin-bottom: 0.3rem;
+}
+
+.exp-pill-desc {
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--muted);
+  margin: 0;
+}
+
+/* ---------------- Right 3D Flippable Hanging ID Card ---------------- */
+.exp-hanger-zone {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  perspective: 1200px;
+}
+
+.hanger-rail {
+  width: 84%;
+  height: 2px;
+  background: var(--line);
+  border-radius: 2px;
+  transform: rotate(-1.3deg);
+}
+
+/* Clean resting tilt + smooth hover without competing keyframe loops */
+.id-pendulum {
+  width: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  transform-origin: 50% 0px;
+  transform: rotate(-1.4deg);
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.id-pendulum:hover {
+  transform: rotate(0deg) translateY(-3px);
+}
+
+.id-rig {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  margin-top: -4px;
+  z-index: 2;
+}
+
+.id-ring {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  border: 2px solid var(--muted);
+  background: var(--bg);
+}
+
+.id-string {
+  width: 2px;
+  height: 20px;
+  background: var(--muted);
+}
+
+.id-clasp {
+  width: 22px;
+  height: 11px;
+  border-radius: 4px;
+  background: var(--surface);
+  border: 1.8px solid var(--ink);
+  margin-bottom: -5px;
+}
+
+.id-flipper {
+  position: relative;
+  width: 100%;
+  max-width: 400px;
+  display: grid;
+  transform-style: preserve-3d;
+  transition: transform 0.72s cubic-bezier(0.22, 1, 0.36, 1);
+  cursor: pointer;
+}
+
+.id-flipper.is-flipped {
+  transform: rotateY(180deg);
+}
+
+.id-face {
+  grid-area: 1 / 1;
+  width: 100%;
+  padding: 1.15rem 1.3rem 1.25rem;
+  border-radius: 24px;
+  border: 1.5px solid var(--border);
+  box-shadow: 0 18px 38px var(--shadow);
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+  transition:
+    background-color 0.45s cubic-bezier(0.22, 1, 0.36, 1),
+    box-shadow 0.35s ease;
+}
+
+.id-pendulum:hover .id-face {
+  box-shadow: 0 24px 48px var(--shadow);
+}
+
+.id-slot {
+  width: 38px;
+  height: 6px;
+  border-radius: 999px;
+  background: var(--bg);
+  border: 1.5px solid rgba(0, 0, 0, 0.16);
+  margin: 0 auto 0.85rem;
+}
+
+/* ---------------- FRONT FACE ---------------- */
+.id-face--front {
+  background: var(--surface);
+  color: var(--text);
+  display: flex;
+  flex-direction: column;
+}
+
+.id-front-meta {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+  margin-bottom: 0.75rem;
+}
+
+.id-avatar-frame {
+  width: 100%;
+  height: 220px;
+  border-radius: 16px;
+  background: color-mix(in srgb, var(--butter) 68%, var(--surface-soft));
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  overflow: hidden;
+  margin-bottom: 1rem;
+}
+
+.id-avatar-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center top;
+  filter: drop-shadow(0 8px 14px rgba(0, 0, 0, 0.16));
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.id-flipper:hover .id-avatar-img {
+  transform: translateY(-4px) scale(1.03);
+}
+
+.id-front-info {
+  margin-bottom: 1rem;
+}
+
+.id-front-name {
+  font-family: var(--font-heading);
+  font-size: 1.35rem;
+  font-weight: 800;
+  color: var(--text);
+  margin-bottom: 0.2rem;
+}
+
+.id-front-role {
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--muted);
+  margin: 0;
+}
+
+.id-front-foot {
+  margin-top: auto;
+  padding-top: 0.75rem;
+  border-top: 1px solid var(--line);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.05em;
+  color: var(--muted);
+}
+
+.id-flip-icon {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  background: var(--ink);
+  color: var(--surface);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 0.9rem;
+  transition: transform 0.35s ease;
+}
+
+.id-flipper:hover .id-flip-icon {
+  transform: rotate(90deg);
+}
+
+/* ---------------- BACK FACE ---------------- */
+.id-face--back {
+  transform: rotateY(180deg);
+  display: flex;
+  flex-direction: column;
+}
+
+.id-face--back.badge-theme-1 {
+  --card-bg: var(--badge-1-bg);
+  --card-fg: var(--badge-1-fg);
+  --card-accent: var(--badge-1-accent);
+  background: var(--card-bg);
+  border-color: transparent;
+}
+
+.id-face--back.badge-theme-2 {
+  --card-bg: var(--badge-2-bg);
+  --card-fg: var(--badge-2-fg);
+  --card-accent: var(--badge-2-accent);
+  background: var(--card-bg);
+  border-color: transparent;
+}
+
+.id-face--back.badge-theme-3 {
+  --card-bg: var(--badge-3-bg);
+  --card-fg: var(--badge-3-fg);
+  --card-accent: var(--badge-3-accent);
+  background: var(--card-bg);
+  border-color: transparent;
+}
+
+.id-card-header {
+  margin-bottom: 0.9rem;
+  padding: 0 0.15rem;
+}
+
+.id-header-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 0.75rem;
+  margin-bottom: 0.25rem;
+}
+
+.id-role-heading {
+  font-family: var(--font-heading);
+  font-size: 1.15rem;
+  font-weight: 800;
+  color: var(--card-fg);
+  line-height: 1.25;
+}
+
+.id-at {
+  color: var(--card-accent);
+  font-weight: 700;
+}
+
+.id-num {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.74rem;
+  font-weight: 700;
+  color: var(--card-fg);
+  opacity: 0.85;
+  flex-shrink: 0;
+}
+
+.id-period {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.76rem;
+  color: var(--card-fg);
+  opacity: 0.88;
+  margin: 0;
+}
+
+/* Smooth height animation on inner card panel */
+.id-inner-panel {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 1.15rem 1.2rem 1.2rem;
+  margin-bottom: 0.9rem;
+  overflow: hidden;
+  transition: height 0.36s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.id-content-swap {
+  opacity: 1;
+  transform: translateY(0);
+  transition:
+    opacity 0.22s cubic-bezier(0.22, 1, 0.36, 1),
+    transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.id-content-swap.is-leaving {
+  opacity: 0;
+  transform: translateY(5px);
+}
+
+.id-inner-panel h4 {
+  font-family: var(--font-heading);
+  font-size: 1.02rem;
+  font-weight: 700;
+  line-height: 1.35;
+  color: var(--text);
+  margin-bottom: 0.5rem;
+}
+
+.id-inner-panel p {
+  font-size: 0.88rem;
+  line-height: 1.62;
+  color: var(--muted);
+  margin-bottom: 0.9rem;
+}
+
+.id-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.id-tags span {
+  padding: 0.22rem 0.58rem;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.72rem;
+  font-weight: 600;
+  color: var(--text);
+  background: var(--surface-soft);
+  border: 1px solid var(--border);
+  border-radius: 7px;
+}
+
+.id-card-foot {
+  margin-top: auto;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 0 0.2rem;
+}
+
+.id-pass-code,
+.id-flip-back-hint {
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  color: var(--card-fg);
+  opacity: 0.88;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .id-pendulum,
+  .id-pendulum:hover,
+  .id-flipper {
+    transition: none;
+  }
+}
+
+/* ---------------- Responsive Layout (Tablet & Mobile) ---------------- */
+@media (max-width: 820px) {
+  .exp-stage {
+    grid-template-columns: 1fr;
+    min-height: 0;
+    gap: 1.75rem;
+  }
+
+  .exp-timeline {
+    max-width: 440px;
+    width: 100%;
+    margin: 0 auto;
+    padding-left: 0;
+  }
+
+  .exp-timeline::before {
+    display: none;
+  }
+
+  .company-node-btn {
+    padding: 0.65rem 0.9rem;
+    background: var(--surface-soft);
+    border: 1px solid var(--line);
+  }
+
+  .timeline-dot {
+    position: static;
+    transform: none;
+    flex-shrink: 0;
+  }
+
+  .company-node-btn.is-active .timeline-dot {
+    transform: scale(1.15);
+  }
+
+  /* Compact 3-column horizontal pill row on mobile so ID card stays visible */
+  .exp-pill-group {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 0.45rem;
+    padding: 0.55rem 0 0;
+  }
+
+  .exp-pill {
+    padding: 0.65rem 0.5rem;
+    border-radius: 14px;
+    text-align: center;
+  }
+
+  .exp-pill:not(.is-active):hover {
+    transform: translateY(-2px);
+  }
+
+  .exp-pill-head {
+    flex-direction: column;
+    gap: 0.35rem;
+  }
+
+  .exp-pill-title {
+    font-size: 0.75rem;
+    line-height: 1.25;
+  }
+
+  .exp-pill.is-active {
+    padding: 0.65rem 0.5rem;
+    border-color: var(--tomato);
+  }
+
+  .exp-pill.is-active .exp-pill-title {
+    font-size: 0.76rem;
+  }
+
+  .exp-pill.is-active .exp-pill-drawer {
+    grid-template-rows: 0fr;
+    opacity: 0;
+  }
+}

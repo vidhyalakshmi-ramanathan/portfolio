@@ -1,0 +1,155 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;   
+}
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 63px;
+    max-width: 100%;
+}
+body {
+    max-width: 100%;
+    min-height: 100vh;
+    background: var(--bg);
+    color: var(--text);
+    font-family: var(--font-body);
+    overflow-x: hidden;
+}
+button,
+a {
+    font: inherit;
+}
+button {
+    border: none;
+}
+a {
+    text-decoration: none;
+    color: inherit;
+}
+button:focus-visible,
+a:focus-visible {
+    outline: 2px dashed var(--coral-dark);
+    outline-offset: 5px;
+}
+.kinetic-title {
+    display: inline-flex;
+    flex-wrap: wrap;
+    cursor: default;
+    user-select: none;
+}
+.kinetic-title .char {
+    display: inline-block;
+    transform-origin: bottom center;
+    will-change: transform;
+    transition:
+        transform 0.42s cubic-bezier(0.34, 1.56, 0.64, 1),
+        color 0.25s ease;
+}
+.kinetic-title .char.is-hovered {
+    color: var(--coral);
+}
+@keyframes letterJelly {
+    0%   { transform: scale(1, 1); }
+    25%  { transform: scale(0.82, 1.28) translateY(-6px); }
+    50%  { transform: scale(1.18, 0.84) translateY(0); }
+    75%  { transform: scale(0.94, 1.08) translateY(-2px); }
+    100% { transform: scale(1, 1); }
+}
+.kinetic-title .char.jelly-pop {
+    animation: letterJelly 0.55s cubic-bezier(0.25, 1, 0.5, 1) forwards;
+}
+.title-with-doodle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.65rem;
+    margin-bottom: 0.5rem;
+}
+.title-with-doodle h2 {
+    margin-bottom: 0 !important;
+}
+.title-with-doodle--center {
+    justify-content: center;
+}
+.title-doodle {
+    flex-shrink: 0;
+    overflow: visible;
+    transition: transform 0.35s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+.doodle-sparkle .spark-main {
+    transform-origin: 13px 13px;
+    animation: doodleTwinkle 3.2s ease-in-out infinite;
+}
+.doodle-sparkle .spark-sub {
+    transform-origin: 25px 23px;
+    animation: doodleTwinkle 3.2s ease-in-out 1.4s infinite;
+}
+@keyframes doodleTwinkle {
+    0%, 100% { transform: scale(1) rotate(0deg); }
+    50%      { transform: scale(1.18) rotate(14deg); }
+}
+.doodle-brush {
+    transform-origin: 6px 30px;
+    animation: brushStroke 3.6s ease-in-out infinite;
+}
+@keyframes brushStroke {
+    0%, 100% { transform: rotate(0deg); }
+    40%      { transform: rotate(-10deg) translateY(-2px); }
+    70%      { transform: rotate(5deg); }
+}
+.doodle-hang {
+    transform-origin: 14px 4px;
+    animation: charmSwing 3.4s ease-in-out infinite;
+}
+@keyframes charmSwing {
+    0%, 100% { transform: rotate(-6deg); }
+    50%      { transform: rotate(6deg); }
+}
+.doodle-plane {
+     animation: planeGlide 3.2s ease-in-out infinite;
+}
+@keyframes planeGlide {
+    0%, 100% { transform: translate(0, 0) rotate(0deg); }
+    50%      { transform: translate(3px, -4px) rotate(-5deg); }
+}
+.title-with-doodle:hover .title-doodle {
+      transform: scale(1.15) rotate(-6deg);
+}
+.doodle-headphones {
+    padding: 6px;
+    transform-origin: 20px 32px;
+    animation: headBob 3.2s ease-in-out infinite;
+}
+.doodle-headphones .sound-wave {
+    transform-origin: 16px 13px;
+    animation: wavePulse 2.4s ease-in-out infinite;
+}
+@keyframes headBob {
+    0%, 100% { transform: rotate(-5deg) translateY(0); }
+    50%      { transform: rotate(5deg) translateY(-3px); }
+}
+@keyframes wavePulse {
+    0%, 100% { opacity: 0.45; transform: scale(0.92); }
+    50%      { opacity: 1; transform: scale(1.1); }
+}
+.doodle-mug .steam {
+    animation: steamRise 2.8s ease-in-out infinite;
+}
+.doodle-mug .s2 {
+    animation-delay: 0.9s;
+}
+@keyframes steamRise {
+    0%, 100% { opacity: 0.35; transform: translateY(1px); }
+    50%      { opacity: 1; transform: translateY(-2.5px); }
+}
+.reveal-text {
+    opacity: 0;
+    transform: translateY(24px);
+    transition:
+        opacity 1.05s cubic-bezier(0.16, 1, 0.3, 1),
+        transform 1.05s cubic-bezier(0.16, 1, 0.3, 1);
+}
+.reveal-text.is-revealed {
+    opacity: 1;
+    transform: translateY(0);
+}
