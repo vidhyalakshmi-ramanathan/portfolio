@@ -1,20 +1,19 @@
 document.addEventListener("DOMContentLoaded", () => {
-  const revealItems = document.querySelectorAll("#about .reveal-item");
-  if (!revealItems.length) return;
+  const revealTargets = document.querySelectorAll("#about .about-reveal");
+  if (!revealTargets.length) return;
 
   const observer = new IntersectionObserver(
     (entries, obs) => {
-      entries.forEach((entry, index) => {
+      entries.forEach((entry, idx) => {
         if (entry.isIntersecting) {
-          entry.target.style.transitionDelay = `${index * 90}ms`;
+          entry.target.style.transitionDelay = `${idx * 90}ms`;
           entry.target.classList.add("is-visible");
           obs.unobserve(entry.target);
         }
       });
     },
-    { threshold: 0.14 }
+    { threshold: 0.15 }
   );
 
-  revealItems.forEach((el) => observer.observe(el));
+  revealTargets.forEach((el) => observer.observe(el));
 });
-
