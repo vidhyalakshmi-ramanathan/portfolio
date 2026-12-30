@@ -323,7 +323,7 @@
 .skill-card:focus-visible .skill-reveal,
 .skill-card.is-open .skill-reveal {
     opacity: 1;
-    max-height: 100px;
+    max-height: 240px;
     transform: translateY(0);
 }
 
@@ -343,6 +343,7 @@
 
 .skill-card.featured {
     background: var(--surface-soft);
+    padding-bottom: 46px;
 }
 
 .skill-card.featured .skill-icon {
@@ -464,4 +465,9 @@
     .burst-right .icon-one { --tx: 48px; }
     .burst-right .icon-two { --tx: 65px; }
     .burst-right .icon-three { --tx: 53px; }
+}
+
+[data-theme="dark"] .burst-icon .icon-github,
+.dark .burst-icon .icon-github {
+    filter: invert(1);
 }

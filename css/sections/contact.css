@@ -1,0 +1,173 @@
+/* =========================================================
+   CONTACT SECTION (Orbital Portrait Left + Contact Box Right)
+   ========================================================= */
+.contact-section {
+  position: relative;
+  z-index: 2;
+}
+
+.contact-stage {
+  max-width: 920px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: 270px 1fr;
+  align-items: center;
+  gap: 3.25rem;
+}
+
+/* ---------------- Left: Orbital Blob Portrait ---------------- */
+.contact-portrait-wrap {
+  position: relative;
+  width: min(100%, 270px);
+  margin: 12px auto;
+  animation: contactPortraitAppear 1s ease both;
+  animation-delay: 0.2s;
+}
+
+.contact-portrait {
+  width: 195px;
+  height: 195px;
+  margin: 0 auto;
+  padding: 7px;
+  border: 1px solid var(--sage);
+  border-radius: 47% 53% 48% 52% / 43% 45% 55% 57%;
+  background: var(--surface);
+  transform: rotate(2deg);
+  box-shadow: 7px 8px 0 var(--coral);
+  position: relative;
+  z-index: 1;
+  transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.45s ease;
+}
+
+.contact-portrait-wrap:hover .contact-portrait {
+  transform: rotate(0deg) translateY(-3px);
+  box-shadow: 9px 10px 0 var(--coral);
+}
+
+.contact-portrait img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  border-radius: inherit;
+}
+
+.contact-orbit {
+  position: absolute;
+  z-index: 0;
+  border: 1px solid var(--sage);
+  border-radius: 50%;
+  pointer-events: none;
+  transition: transform 0.55s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.contact-orbit--one {
+  inset: 1px 4px 8px -5px;
+  transform: rotate(-12deg);
+  border-color: var(--coral);
+}
+
+.contact-orbit--two {
+  inset: -9px -9px 9px 7px;
+  transform: rotate(12deg);
+  border-color: color-mix(in srgb, var(--sage) 55%, transparent);
+}
+
+.contact-portrait-wrap:hover .contact-orbit--one {
+  transform: rotate(-5deg) scale(1.03);
+}
+
+.contact-portrait-wrap:hover .contact-orbit--two {
+  transform: rotate(5deg) scale(1.03);
+}
+
+.contact-portrait-spark {
+  position: absolute;
+  top: 2px;
+  right: 18px;
+  z-index: 2;
+  color: var(--butter);
+  font-size: 25px;
+  line-height: 1;
+  animation: contactPortraitSparkle 3s ease-in-out infinite;
+}
+
+@keyframes contactPortraitSparkle {
+  0%, 100% {
+    transform: scale(1) rotate(0deg);
+  }
+  50% {
+    transform: scale(1.2) rotate(20deg);
+  }
+}
+
+@keyframes contactPortraitAppear {
+  from {
+    opacity: 0;
+    transform: translateY(15px) scale(0.94);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ---------------- Right: Contact Content ---------------- */
+.contact-box {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  text-align: left;
+  gap: 1rem;
+}
+
+.contact-title {
+  font-family: var(--font-heading);
+  font-size: clamp(2.15rem, 4vw, 2.9rem);
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--text);
+  margin: 0;
+}
+
+.contact-desc {
+  margin: 0;
+  font-size: 1.02rem;
+  line-height: 1.65;
+  color: var(--muted);
+  max-width: 48ch;
+}
+
+.contact-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 0.35rem;
+}
+
+/* ---------------- Responsive ---------------- */
+@media (max-width: 780px) {
+  .contact-stage {
+    grid-template-columns: 1fr;
+    gap: 2rem;
+  }
+
+  .contact-box {
+    align-items: center;
+    text-align: center;
+  }
+
+  .contact-actions {
+    justify-content: center;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-portrait-wrap,
+  .contact-portrait-spark {
+    animation: none !important;
+  }
+}
