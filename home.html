@@ -20,6 +20,7 @@
     <link rel="stylesheet" href="css/components/navbar.css" />
     <link rel="stylesheet" href="css/sections/home.css" />
     <link rel="stylesheet" href="css/sections/experience.css" />
+    <link rel="stylesheet" href="css/sections/about.css" />
 </head>
 <body>
     <header class="sticky-navbar" id="stickyNavbar" aria-hidden="true">
@@ -352,15 +353,76 @@
         </div>
       </div>
     </div>
-
-
   </div>
 </section>
 
+<section class="section about-section" id="about">
+    <div class="container">
+        <div class="about-stage">
+            <div class="title-with-doodle about-header">
+                <h2 class="kinetic-title about-title" data-physics="jelly" data-text="About">About</h2>
+                <svg class="title-doodle doodle-brush" width="34" height="34" viewBox="0 0 36 36" fill="none" aria-hidden="true">
+                    <path d="M27.5 4.5C29.2 2.8 31.8 2.8 33.2 4.2C34.6 5.6 34.6 8.2 32.9 9.9L19.5 23.3L14.1 17.9L27.5 4.5Z" fill="var(--surface)" stroke="var(--text)" stroke-width="1.8" stroke-linejoin="round"/>
+                    <path d="M14.1 17.9L19.5 23.3L16.8 26L11.4 20.6L14.1 17.9Z" fill="var(--butter)" stroke="var(--text)" stroke-width="1.8" stroke-linejoin="round"/>
+                    <path d="M11.4 20.6L16.8 26C14.2 29.8 9.2 31.8 4.5 32C4.7 27.3 6.7 22.3 11.4 20.6Z" fill="var(--surface-soft)" stroke="var(--text)" stroke-width="1.8" stroke-linejoin="round"/>
+                    <path d="M9.8 27.2C7.8 29.6 5.8 31.2 4.5 32C4.7 29.5 5.6 26.8 7.3 24.7C8.2 25.5 9 26.3 9.8 27.2Z" fill="var(--coral)"/>
+                </svg>
+            </div>
 
+            <div class="about-canvas">
+                <figure class="about-polaroid reveal-item">
+                    <div class="polaroid-img-wrap">
+                        <img src="assets/images/vidhya.jpg" alt="Vidhyalakshmi smiling outdoors">
+                    </div>
+                    <figcaption>
+                        A curious mind, usually making something.
+                        <svg class="inline-doodle doodle-spin" width="18" height="18" aria-hidden="true">
+                            <use href="assets/icons/doodles.svg#doodle-spark"/>
+                        </svg>
+                    </figcaption>
+                </figure>
 
+                <div class="about-narrative">
+                    <p class="about-greeting reveal-item">
+                        Hello, how’s it going?
+                        <svg class="inline-doodle doodle-wiggle" width="23" height="23" aria-hidden="true">
+                            <use href="assets/icons/doodles.svg#doodle-wave"/>
+                        </svg>
+                        I’m a software engineer with a year of startup experience, where I got to build features, solve bugs, figure things out, and learn beyond just writing code.
+                    </p>
 
+                    <p class="reveal-item">
+                        Most of my experience so far has been on the frontend, though lately I’ve been exploring backend development, building projects, and getting into system design. Outside of that, my time goes into solving DSA problems on NeetCode and pushing solutions to <a href="https://github.com" target="_blank" rel="noopener noreferrer" class="sketch-link">GitHub</a>.
+                    </p>
 
+                    <p class="reveal-item">
+                        I’ve also started reading lately. <em class="hp-title">Harry Potter</em>
+                        <svg class="inline-doodle doodle-float" width="22" height="22" aria-hidden="true">
+                            <use href="assets/icons/doodles.svg#doodle-book"/>
+                        </svg>
+                        lately-have you read it? Trying to make it a habit for a little less screen time. it's been nice getting pulled into a good story.
+                        <svg class="inline-doodle doodle-wiggle" width="21" height="21" aria-hidden="true">
+                            <use href="assets/icons/doodles.svg#doodle-sketch"/>
+                        </svg>
+                        When I’m away from code, spend hours sketching or browsing art references - check out my <a href="https://instagram.com" target="_blank" rel="noopener noreferrer" class="sketch-link">profile</a>. ou know when you open Pinterest for one idea and somehow end up saving way too many more?😅 Usually happiest with a good cup of coffee
+                        <svg class="inline-doodle doodle-float" width="21" height="21" aria-hidden="true">
+                            <use href="assets/icons/doodles.svg#doodle-coffee"/>
+                        </svg>, a nice playlist in the background, and a film worth staying up for.
+                    </p>
+
+                    <div class="about-closing reveal-item">
+                        <p>
+                            I’ve enjoyed working in tech so far. I’m currently <mark class="marker-highlight">open to SDE opportunities</mark> across backend and full-stack development—excited to find my next place with plenty more to learn, build, and meet good people.
+                        </p>
+                        <a href="#contact" class="connect-scribble">
+                            Always happy to connect, learn, and have a good conversation.
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
 
         <section class="section" id="projects">
         <div class="container">
@@ -433,33 +495,6 @@
                 </div>
                 </div>
             </article>
-            </div>
-        </div>
-        </section>
-
-        <section class="section section-alt" id="about">
-        <div class="container about-grid">
-            <div class="title-with-doodle">
-                <h2 class="kinetic-title" data-physics="jelly" data-text="About">About</h2>
-                <svg class="title-doodle doodle-brush" width="32" height="32" viewBox="0 0 36 36" fill="none" aria-hidden="true">
-                    <!-- Brush Handle -->
-                    <path d="M27.5 4.5C29.2 2.8 31.8 2.8 33.2 4.2C34.6 5.6 34.6 8.2 32.9 9.9L19.5 23.3L14.1 17.9L27.5 4.5Z" fill="var(--surface)" stroke="var(--text)" stroke-width="1.8" stroke-linejoin="round"/>
-                    <!-- Metal Ferrule -->
-                    <path d="M14.1 17.9L19.5 23.3L16.8 26L11.4 20.6L14.1 17.9Z" fill="var(--butter)" stroke="var(--text)" stroke-width="1.8" stroke-linejoin="round"/>
-                    <!-- Bristles Base -->
-                    <path d="M11.4 20.6L16.8 26C14.2 29.8 9.2 31.8 4.5 32C4.7 27.3 6.7 22.3 11.4 20.6Z" fill="var(--surface-soft)" stroke="var(--text)" stroke-width="1.8" stroke-linejoin="round"/>
-                    <!-- Half-Dipped Coral Paint Tip -->
-                    <path d="M9.8 27.2C7.8 29.6 5.8 31.2 4.5 32C4.7 29.5 5.6 26.8 7.3 24.7C8.2 25.5 9 26.3 9.8 27.2Z" fill="var(--coral)"/>
-            </svg>
-            </div>
-
-            <div class="about-content">
-            <p>
-                I am a software engineer with a strong background in visual art and interface design. Whether I am structuring backend APIs or refining micro-interactions on the frontend, I care about clarity, performance, and craft.
-            </p>
-            <p>
-                Outside of engineering, I spend time sketching, exploring color theory, and studying how everyday objects balance function with warmth.
-            </p>
             </div>
         </div>
         </section>
@@ -547,5 +582,6 @@
     <script src="js/particles.js"></script>
     <script src="js/hero.js"></script>
     <script src="js/experience.js"></script>
+    <script src="js/about.js"></script>
 </body>
 </html>

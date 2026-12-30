@@ -529,21 +529,6 @@
   text-decoration: underline;
 }
 
-/* About Grid */
-.about-grid {
-  display: grid;
-  grid-template-columns: 0.45fr 1fr;
-  gap: 2.5rem;
-  align-items: start;
-}
-
-.about-content p {
-  color: var(--muted);
-  font-size: 1.04rem;
-  line-height: 1.75;
-  margin-bottom: 1.15rem;
-}
-
 /* Skills Grid */
 .skills-grid {
   display: grid;
